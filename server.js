@@ -165,6 +165,7 @@ async function authenticate(req, res, next) {
 }
 
 app.use(authenticate);
+app.use('/backup', require('./backup'));
 
 // ==========================================
 // DESTEKLENEN DOSYA TURLERI
