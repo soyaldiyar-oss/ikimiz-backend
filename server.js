@@ -164,8 +164,27 @@ async function authenticate(req, res, next) {
   }
 }
 
+// ==========================================
+// YEDEKLEME ISTATISTIK PANELI
+// ==========================================
+
+app.get('/panel', (_, res) => {
+  res.set('Cache-Control', 'no-store');
+
+  res.sendFile(
+    require('node:path').join(__dirname, 'panel.html')
+  );
+});
+
+// ==========================================
+// KORUMALI API BAGLANTILARI
+// ==========================================
+
 app.use(authenticate);
+
 app.use('/backup', require('./backup'));
+
+app.use('/panel/api', require('./panel'));
 
 // ==========================================
 // DESTEKLENEN DOSYA TURLERI
